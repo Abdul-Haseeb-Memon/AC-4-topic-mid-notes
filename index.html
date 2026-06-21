@@ -1,0 +1,322 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.w{background:#1a1a2e;padding:1.8rem 1.5rem;max-width:700px;margin:0 auto;font-family:'Georgia',serif;color:#f0f0f0}
+h1{font-size:21px;color:#e2b96f;margin-bottom:.2rem;text-align:center}
+.sub{color:#8899aa;font-size:12px;margin-bottom:1.5rem;font-family:sans-serif;text-align:center}
+.exam-banner{background:rgba(255,107,107,.1);border:2px solid #ff6b6b;border-radius:10px;padding:.9rem 1.1rem;margin-bottom:1.5rem;text-align:center}
+.exam-banner-t{font-size:14px;color:#ff6b6b;font-family:monospace;font-weight:700;letter-spacing:1px}
+.exam-banner-s{font-size:12px;color:#8899aa;font-family:sans-serif;margin-top:.3rem}
+.sec-title{font-size:11px;font-weight:700;letter-spacing:2px;color:#7ec8e3;text-transform:uppercase;font-family:monospace;margin-bottom:1rem;padding-bottom:6px;border-bottom:1px solid #1e2a40}
+.sec{margin-bottom:1.8rem}
+.card{background:#131828;border:1px solid #1e3050;border-left:3px solid #e2b96f;border-radius:8px;padding:1.1rem 1.3rem;margin-bottom:.8rem}
+.card2{background:#131828;border:1px solid #1e3050;border-left:3px solid #7ec8e3;border-radius:8px;padding:1.1rem 1.3rem;margin-bottom:.8rem}
+.card3{background:#131828;border:1px solid #1e3050;border-left:3px solid #4ecca3;border-radius:8px;padding:1.1rem 1.3rem;margin-bottom:.8rem}
+.cardp{background:#131828;border:1px solid #1e3050;border-left:3px solid #c084fc;border-radius:8px;padding:1.1rem 1.3rem;margin-bottom:.8rem}
+.lbl{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-family:monospace;margin-bottom:.6rem;color:#e2b96f}
+.lbl.blue{color:#7ec8e3}.lbl.green{color:#4ecca3}.lbl.purple{color:#c084fc}.lbl.red{color:#ff6b6b}
+.note{font-size:13px;color:#8899aa;font-family:sans-serif;line-height:1.6;margin-top:.5rem}
+.math{font-size:18px;color:#fff;line-height:2}
+.math-sm{font-size:15px;color:#fff;line-height:2}
+.math-ans{font-size:19px;color:#4ecca3;font-weight:700;line-height:1.8}
+.step{background:#131828;border:1px solid #1e3050;border-radius:8px;padding:.9rem 1.1rem;margin-bottom:.6rem;display:flex;gap:12px;align-items:flex-start}
+.snum{width:26px;height:26px;border-radius:50%;background:#e2b96f;color:#1a1a2e;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:monospace;flex-shrink:0;margin-top:2px}
+.scont{flex:1}
+.st{font-size:12px;color:#8899aa;font-family:sans-serif;margin-bottom:4px}
+.real-life-box{background:#0d1117;border:1px solid #4ecca3;border-radius:8px;padding:.9rem 1.1rem;margin-bottom:.8rem;display:flex;gap:12px;align-items:flex-start}
+.rl-icon{font-size:24px;flex-shrink:0}
+.rl-text{font-size:13px;color:#8899aa;font-family:sans-serif;line-height:1.6}
+.rl-text strong{color:#4ecca3}
+/* interval table */
+.int-table{background:#0d1117;border:1px solid #1e3050;border-radius:8px;overflow:hidden;margin-bottom:.8rem}
+.int-head{background:#1e3050;padding:.5rem 1rem;font-size:11px;color:#e2b96f;font-family:monospace;letter-spacing:1.5px;font-weight:700}
+table{width:100%;border-collapse:collapse}
+td,th{padding:.5rem .8rem;font-size:13px;border-bottom:.5px solid #1e3050;font-family:'Georgia',serif}
+th{color:#8899aa;font-weight:400;font-size:11px;font-family:monospace;text-align:center}
+/* piecewise brace */
+.pw{display:inline-flex;align-items:stretch;gap:4px;vertical-align:middle;margin:.4rem 0}
+.pw-brace{font-size:50px;color:#e2b96f;line-height:1;font-weight:100;display:flex;align-items:center}
+.pw-pieces{display:flex;flex-direction:column;gap:6px;justify-content:center}
+.pw-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pw-form{font-size:17px;color:#fff;min-width:130px}
+.pw-cond{font-size:12px;color:#7ec8e3;font-family:monospace;background:#0f2040;padding:2px 8px;border-radius:3px}
+/* lim */
+.lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin-right:3px}
+.lim .lt{font-size:17px;color:#fff}
+.lim .lb{font-size:10px;color:#e2b96f;font-family:monospace;margin-top:-3px}
+.lim .lb.lft{color:#c084fc}
+.lim .lb.rgt{color:#4ecca3}
+.warn{background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.35);border-radius:8px;padding:.9rem 1.1rem;margin-bottom:.8rem}
+.wlbl{font-size:11px;color:#ff6b6b;letter-spacing:1.5px;font-family:monospace;margin-bottom:.4rem}
+.ok{background:rgba(78,204,163,.08);border:1px solid rgba(78,204,163,.35);border-radius:8px;padding:.9rem 1.1rem;margin-bottom:.8rem}
+.oklbl{font-size:11px;color:#4ecca3;letter-spacing:1.5px;font-family:monospace;margin-bottom:.4rem}
+.cheat{background:#0d1117;border:2px solid #e2b96f;border-radius:10px;overflow:hidden;margin-bottom:.8rem}
+.cheat-head{background:#1e3050;padding:.5rem 1rem;font-size:11px;color:#e2b96f;letter-spacing:2px;font-family:monospace;font-weight:700}
+.nbtn{display:inline-block;margin-top:1.5rem;background:#e2b96f;color:#1a1a2e;border:none;border-radius:20px;padding:10px 24px;font-size:14px;font-weight:700;font-family:sans-serif;cursor:pointer}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:.8rem}
+.tc{background:#131828;border:1px solid #1e3050;border-radius:8px;padding:.9rem 1rem}
+.tc-title{font-size:11px;color:#7ec8e3;font-family:monospace;letter-spacing:1px;margin-bottom:.4rem}
+.tc-math{font-size:14px;color:#fff;line-height:1.8}
+</style>
+<div class="w">
+<h1>🎯 Applied Calculus — Exam Prep Guide</h1>
+<p class="sub">All 5 Topics from your PDF &nbsp;|&nbsp; Theory + Real Life + Every Step &nbsp;|&nbsp; Exam Ready!</p>
+<div class="exam-banner">
+  <div class="exam-banner-t">⚠ EXAM PREPARATION — All topics from your notes covered</div>
+  <div class="exam-banner-s">Topics: Intervals · Piecewise Functions · Limits · Continuity · Derivatives</div>
+</div>
+
+<!-- TOPIC 1: INTERVALS -->
+<div class="sec">
+<div class="sec-title">📌 Topic 1 — Intervals (Page #01 of your notes)</div>
+<div class="card">
+  <div class="lbl">What is an Interval?</div>
+  <div class="math-sm" style="line-height:2.2">A set (collection) of numbers between two endpoints a and b.<br>
+  The TYPE of interval tells you whether the endpoints are INCLUDED or NOT.</div>
+</div>
+<div class="real-life-box">
+  <div class="rl-icon">🌡️</div>
+  <div class="rl-text">Real life: temperature stays between 20°C and 35°C during summer. That IS an interval! The question "does 20 count?" depends on whether it is open or closed.</div>
+</div>
+<div class="int-table">
+  <div class="int-head">ALL 4 TYPES — From your Page #01</div>
+  <table>
+    <tr><th>Type</th><th>Notation</th><th>Meaning</th><th>Includes endpoints?</th></tr>
+    <tr><td style="color:#e2b96f">Closed</td><td style="color:#fff;font-size:15px">[ 1, 5 ]</td><td style="color:#aaa">1 ≤ x ≤ 5</td><td style="color:#4ecca3">BOTH included ✓</td></tr>
+    <tr><td style="color:#e2b96f">Open</td><td style="color:#fff;font-size:15px">] 1, 5 [</td><td style="color:#aaa">1 &lt; x &lt; 5</td><td style="color:#ff6b6b">NEITHER included ✗</td></tr>
+    <tr><td style="color:#e2b96f">Semi-closed / Semi-open</td><td style="color:#fff;font-size:15px">[ 1, 5 [</td><td style="color:#aaa">1 ≤ x &lt; 5</td><td style="color:#7ec8e3">LEFT only ✓</td></tr>
+    <tr><td style="color:#e2b96f">Semi-open / Semi-closed</td><td style="color:#fff;font-size:15px">] 1, 5 ]</td><td style="color:#aaa">1 &lt; x ≤ 5</td><td style="color:#7ec8e3">RIGHT only ✓</td></tr>
+  </table>
+</div>
+<div class="card2">
+  <div class="lbl blue">Quick memory trick for interval notation</div>
+  <div class="math-sm" style="line-height:2.2">
+    Square bracket [ or ] → CLOSED end → that point IS included (use ≤ )<br>
+    Reverse bracket ] or [ → OPEN end → that point NOT included (use &lt; )
+  </div>
+</div>
+</div>
+
+<!-- TOPIC 2: PIECEWISE -->
+<div class="sec">
+<div class="sec-title">📌 Topic 2 — Piecewise Functions (Pages 02–06)</div>
+<div class="card">
+  <div class="lbl">What it is and WHY we use it</div>
+  <div class="math-sm" style="line-height:2.2">A function that uses DIFFERENT formulas for DIFFERENT parts of x.<br>
+  Each piece has its own formula AND its own interval condition.</div>
+  <div class="note">WHY: In real life, rules change at different ranges. You CANNOT use one formula for everything.</div>
+</div>
+<div class="two-col">
+  <div class="real-life-box" style="margin:0">
+    <div class="rl-icon">🚕</div>
+    <div class="rl-text"><strong>Taxi fare:</strong> Rs.20/km for first 5km, Rs.15/km after. Different formula, different range = piecewise!</div>
+  </div>
+  <div class="real-life-box" style="margin:0">
+    <div class="rl-icon">💡</div>
+    <div class="rl-text"><strong>Electricity bill:</strong> Rs.5/unit for first 100 units, Rs.12/unit after. Classic piecewise in real life!</div>
+  </div>
+</div>
+<div class="card2">
+  <div class="lbl blue">METHOD — How to evaluate f(a) in 4 steps</div>
+  <div class="step"><div class="snum">1</div><div class="scont"><div class="st">Look at the value of x you are given</div></div></div>
+  <div class="step"><div class="snum">2</div><div class="scont"><div class="st">Check EACH condition — which one does your x satisfy?</div></div></div>
+  <div class="step"><div class="snum">3</div><div class="scont"><div class="st">Use ONLY that piece's formula — ignore all other pieces</div></div></div>
+  <div class="step"><div class="snum">4</div><div class="scont"><div class="st">Plug x into the chosen formula and calculate the answer</div></div></div>
+</div>
+<div class="warn">
+  <div class="wlbl">⚠ KEY RULE — from your notes pages 03, 04, 06</div>
+  <div class="math-sm" style="line-height:2">If x is NOT in ANY piece's domain → f(x) CANNOT be found.<br>
+  Example from your notes: f(0) cannot be found if domain starts from 0 &lt; x (does not include 0)</div>
+</div>
+
+<div class="card3">
+  <div class="lbl green">Worked Example from your Page #02 — fully solved</div>
+  <div style="margin:.5rem 0">
+    <div class="pw">
+      <div class="pw-brace">{</div>
+      <div class="pw-pieces">
+        <div class="pw-row"><div class="pw-form">x + 5</div><div class="pw-cond">0 &lt; x ≤ 5</div></div>
+        <div class="pw-row"><div class="pw-form">x² + 2sinx</div><div class="pw-cond">5 &lt; x ≤ 10</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="math-sm" style="line-height:2.3">
+    f(5): &nbsp;5 is in 0&lt;x≤5 ✓ → use x+5 → 5+5 = <strong style="color:#4ecca3">10</strong><br>
+    f(1.9): 1.9 is in 0&lt;x≤5 ✓ → use x+5 → 1.9+5 = <strong style="color:#4ecca3">6.9</strong><br>
+    f(0): &nbsp;0 is NOT in 0&lt;x (domain starts AFTER 0) → <strong style="color:#ff6b6b">Cannot find</strong><br>
+    f(−5): −5 is NOT in any piece → <strong style="color:#ff6b6b">Cannot find</strong>
+  </div>
+</div>
+
+<div class="cardp">
+  <div class="lbl purple">Example #02 from your Page #03 — 3-piece function</div>
+  <div style="margin:.5rem 0">
+    <div class="pw">
+      <div class="pw-brace" style="font-size:65px">{</div>
+      <div class="pw-pieces">
+        <div class="pw-row"><div class="pw-form">x − 2</div><div class="pw-cond">−2 ≤ x ≤ 2</div></div>
+        <div class="pw-row"><div class="pw-form">3 + x²</div><div class="pw-cond">2 &lt; x &lt; 10</div></div>
+        <div class="pw-row"><div class="pw-form">5 + 2x − x²</div><div class="pw-cond">x &gt; 10</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="math-sm" style="line-height:2.3">
+    f(−2): −2 in [−2,2] ✓ → x−2 → −2−2 = <strong style="color:#4ecca3">−4</strong><br>
+    f(2): &nbsp;2 in [−2,2] ✓ → x−2 → 2−2 = <strong style="color:#4ecca3">0</strong><br>
+    f(10): 10 is NOT in any piece (2&lt;x&lt;10 excludes 10, x&gt;10 also excludes 10) → <strong style="color:#ff6b6b">Cannot find</strong><br>
+    f(15): 15 &gt; 10 ✓ → 5+2(15)−(15)² = 5+30−225 = <strong style="color:#4ecca3">−190</strong>
+  </div>
+</div>
+</div>
+
+<!-- TOPIC 3: LIMITS -->
+<div class="sec">
+<div class="sec-title">📌 Topic 3 — Limits of Piecewise Functions (Pages 07–09)</div>
+<div class="card">
+  <div class="lbl">WHY limits matter in piecewise functions</div>
+  <div class="math-sm" style="line-height:2.2">At the boundary point b where the formula switches, we need to check: does the function approach the SAME value from BOTH sides? If yes → limit exists. If no → does not exist.</div>
+</div>
+<div class="real-life-box">
+  <div class="rl-icon">🛣️</div>
+  <div class="rl-text"><strong>Real life:</strong> Two roads merge at a junction. If both roads lead to the same point at the junction → smooth merge (limit exists). If roads come from different directions to different heights → crash (limit DNE).</div>
+</div>
+<div class="card2">
+  <div class="lbl blue">Your sir's exact formula — LHL = RHL</div>
+  <div class="math-sm" style="line-height:2">
+    R.H.L &nbsp;=&nbsp; L.H.L<br>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:.5rem 0">
+    <div class="lim"><span class="lt">lim</span><span class="lb rgt">x → b⁺</span></div>
+    <span class="math">h(x) &nbsp;=&nbsp;</span>
+    <div class="lim"><span class="lt">lim</span><span class="lb lft">x → b⁻</span></div>
+    <span class="math">g(x)</span>
+  </div>
+  <div class="math-sm" style="color:#8899aa;font-family:sans-serif">If lim h(x) = lim g(x) → then lim f(x) EXISTS</div>
+</div>
+<div class="card3">
+  <div class="lbl green">METHOD — 5 steps every time</div>
+  <div class="step"><div class="snum">1</div><div class="scont"><div class="st">Find the boundary point b (where formula switches)</div></div></div>
+  <div class="step"><div class="snum">2</div><div class="scont"><div class="st">LEFT limit: use piece for x &lt; b → plug in x = b → get a number</div></div></div>
+  <div class="step"><div class="snum">3</div><div class="scont"><div class="st">RIGHT limit: use piece for x &gt; b → plug in x = b → get a number</div></div></div>
+  <div class="step"><div class="snum">4</div><div class="scont"><div class="st">Compare: Left = Right → Limit = that value ✓</div></div></div>
+  <div class="step"><div class="snum">5</div><div class="scont"><div class="st">Left ≠ Right → Limit DOES NOT EXIST (DNE)</div></div></div>
+</div>
+
+<div class="cardp">
+  <div class="lbl purple">Example #01 from your Page #08 — fully solved</div>
+  <div style="margin:.5rem 0">
+    <div class="pw">
+      <div class="pw-brace" style="font-size:65px">{</div>
+      <div class="pw-pieces">
+        <div class="pw-row"><div class="pw-form">x + 1</div><div class="pw-cond">−2 &lt; x ≤ 2</div></div>
+        <div class="pw-row"><div class="pw-form">5 − x</div><div class="pw-cond">2 &lt; x &lt; 4</div></div>
+        <div class="pw-row"><div class="pw-form">x² + 3</div><div class="pw-cond">4 ≤ x ≤ 10</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="math-sm" style="color:#e2b96f;font-family:monospace;margin:.5rem 0">Finding lim as x→2:</div>
+  <div class="math-sm" style="line-height:2.3">
+    LHL (x→2⁻): x&lt;2, use x+1 → 2+1 = <strong style="color:#c084fc">3</strong><br>
+    RHL (x→2⁺): x&gt;2, use 5−x → 5−2 = <strong style="color:#4ecca3">3</strong><br>
+    LHL = RHL = 3 → <strong style="color:#4ecca3">Limit = 3 ✓ EXISTS</strong>
+  </div>
+  <div class="math-sm" style="color:#e2b96f;font-family:monospace;margin:.5rem 0">Finding lim as x→4:</div>
+  <div class="math-sm" style="line-height:2.3">
+    LHL (x→4⁻): x&lt;4, use 5−x → 5−4 = <strong style="color:#c084fc">1</strong><br>
+    RHL (x→4⁺): x&gt;4, use x²+3 → (4)²+3 = 16+3 = <strong style="color:#4ecca3">19</strong><br>
+    LHL(1) ≠ RHL(19) → <strong style="color:#ff6b6b">Limit DNE ✗</strong>
+  </div>
+</div>
+</div>
+
+<!-- TOPIC 4: CONTINUITY -->
+<div class="sec">
+<div class="sec-title">📌 Topic 4 — Continuity of Piecewise Functions (Page 14)</div>
+<div class="card">
+  <div class="lbl">What it means and WHY</div>
+  <div class="math-sm" style="line-height:2.2">Draw the graph without lifting your pen. No breaks, no holes, no jumps.<br>
+  Continuity is the FOUNDATION for derivatives. You can only differentiate at continuous points.</div>
+</div>
+<div class="real-life-box">
+  <div class="rl-icon">🏗️</div>
+  <div class="rl-text"><strong>Real life — Bridge engineering:</strong> If the stress function on a bridge is discontinuous (jumps suddenly at one point), the bridge will BREAK at that point. Engineers MUST check continuity before building!</div>
+</div>
+<div class="card2">
+  <div class="lbl blue">The 3 conditions — ALL must be true</div>
+  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:.5rem 0">
+    <div class="lim"><span class="lt">lim</span><span class="lb lft">x → b⁻</span></div>
+    <span class="math">f(x) &nbsp;=&nbsp;</span>
+    <div class="lim"><span class="lt">lim</span><span class="lb rgt">x → b⁺</span></div>
+    <span class="math">f(x) &nbsp;=&nbsp; f(b)</span>
+  </div>
+  <div class="math-sm" style="line-height:2.2;color:#8899aa;font-family:sans-serif">
+    ① f(b) exists (use piece with ≤ or ≥ at boundary)<br>
+    ② Limit exists (LHL = RHL)<br>
+    ③ Limit = f(b) (the two values match)
+  </div>
+</div>
+</div>
+
+<!-- TOPIC 5: DERIVATIVES -->
+<div class="sec">
+<div class="sec-title">📌 Topic 5 — Derivatives (Pages 10–12)</div>
+<div class="card">
+  <div class="lbl">Your sir's exact definition</div>
+  <div class="math-sm">"The rate of change of Dependent variable with respect to Independent variable is called Derivative"</div>
+  <div class="note">D = d/dx → Differential Operator. Both mean the same: "take the derivative of"</div>
+</div>
+<div class="two-col">
+  <div class="real-life-box" style="margin:0">
+    <div class="rl-icon">🚗</div>
+    <div class="rl-text"><strong>Speed:</strong> Distance is f(x). Speed = derivative f'(x). Tells you how fast distance changes at each instant.</div>
+  </div>
+  <div class="real-life-box" style="margin:0">
+    <div class="rl-icon">📈</div>
+    <div class="rl-text"><strong>Profit:</strong> If profit = f(x), then f'(x) tells you if profit is increasing (+) or decreasing (−) right now.</div>
+  </div>
+</div>
+<div class="cheat">
+  <div class="cheat-head">⚡ ALL 11 FORMULAS — from your Page #10</div>
+  <table>
+    <tr><th>#</th><th>Function</th><th>Derivative</th></tr>
+    <tr><td>1</td><td style="color:#aaa">xⁿ</td><td style="color:#4ecca3">n · xⁿ⁻¹</td></tr>
+    <tr><td>2</td><td style="color:#aaa">eˣ</td><td style="color:#4ecca3">eˣ (unchanged!)</td></tr>
+    <tr><td>3</td><td style="color:#aaa">ln|x|</td><td style="color:#4ecca3">1 ÷ x</td></tr>
+    <tr><td>4</td><td style="color:#aaa">constant</td><td style="color:#4ecca3">0</td></tr>
+    <tr><td>5</td><td style="color:#aaa">c · f(x)</td><td style="color:#4ecca3">c · f'(x)</td></tr>
+    <tr><td>6</td><td style="color:#aaa">sin x</td><td style="color:#4ecca3">cos x</td></tr>
+    <tr><td>7</td><td style="color:#aaa">cos x</td><td style="color:#4ecca3">−sin x</td></tr>
+    <tr><td>8</td><td style="color:#aaa">tan x</td><td style="color:#4ecca3">sec² x</td></tr>
+    <tr><td>9</td><td style="color:#aaa">sec x</td><td style="color:#4ecca3">sec x · tan x</td></tr>
+    <tr><td>10</td><td style="color:#aaa">cosec x</td><td style="color:#4ecca3">−cosec x · cot x</td></tr>
+    <tr><td>11</td><td style="color:#aaa">cot x</td><td style="color:#4ecca3">−cosec² x</td></tr>
+  </table>
+</div>
+<div class="card3">
+  <div class="lbl green">Worked examples from your Page #11 & 12 — complete solutions</div>
+  <div class="math-sm" style="line-height:2.3">
+    Q1: d/dx(x²+4x+9) = 2x + 4 + 0 = <strong style="color:#4ecca3">2x + 4</strong><br>
+    Q2: d/dx(x²+cosx−9x) = 2x + (−sinx) − 9 = <strong style="color:#4ecca3">2x − sinx − 9</strong><br>
+    Q3: d/dx(3x⁴+sin2x−2x+10) = 12x³ + 2cos2x − 2 = <strong style="color:#4ecca3">12x³ + 2cos2x − 2</strong><br>
+    Q4: d/dx(2eˣ+4tanx−cotx) = 2eˣ + 4sec²x − (−cosec²x) = <strong style="color:#4ecca3">2eˣ + 4sec²x + cosec²x</strong><br>
+    Q5: d/dx(4x³+cosecx−9secx) = <strong style="color:#4ecca3">12x² − cosecx·cotx − 9secx·tanx</strong>
+  </div>
+</div>
+<div class="warn">
+  <div class="wlbl">⚠ Chain Rule reminder — critical for exam</div>
+  <div class="math-sm" style="line-height:2">When angle inside trig is NOT plain x (like sin2x, cos3x):<br>
+  → Differentiate outside (keep inside same) × differentiate inside<br>
+  → d/dx[sin2x] = cos(2x) × 2 = 2cos2x ← multiply by 2!</div>
+</div>
+</div>
+
+<div style="background:rgba(78,204,163,.07);border:1px solid rgba(78,204,163,.25);border-radius:8px;padding:1rem 1.2rem;margin-top:.5rem">
+  <div style="font-size:12px;color:#4ecca3;font-family:monospace;letter-spacing:1.5px;margin-bottom:.5rem">✅ THEORY COMPLETE — ALL 5 TOPICS COVERED</div>
+  <div style="font-size:13px;color:#aaa;font-family:sans-serif;line-height:2">
+    ✓ Intervals (closed/open/semi) &nbsp;✓ Piecewise Functions<br>
+    ✓ Limits of Piecewise &nbsp;✓ Continuity &nbsp;✓ Derivatives (11 formulas)
+  </div>
+</div>
+
+<button class="nbtn" onclick="sendPrompt('give me the quiz test')">Take the Quiz Test →</button>
+</div>
